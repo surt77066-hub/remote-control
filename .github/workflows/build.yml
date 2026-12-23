@@ -24,11 +24,16 @@ jobs:
 
       - name: Build APK
         run: |
-          yes | buildozer -v android debug
+          mkdir -p ~/.buildozer/android/platform
+          printf "y\n" | buildozer android debug || true
+          yes | ~/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager --sdk_root=$HOME/.buildozer/android/platform/android-sdk "build-tools;34.0.0" "platforms;android-33"
+          sudo ln -sf ~/.buildozer/android/platform/android-sdk/build-tools/34.0.0/aidl /usr/local/bin/aidl
+          printf "y\n" | buildozer -v android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: package
           path: bin/*.apk
+
 
