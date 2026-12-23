@@ -5,7 +5,7 @@ package.domain = org.test
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas,mp3,wav,ogg
 version = 0.1
-requirements = python3,kivy,plyer,pyjnius,android
+requirements = python3,kivy,plyer,pyjnius,android,charset-normalizer==3.3.2
 orientation = portrait
 fullscreen = 0
 android.permissions = READ_EXTERNAL_STORAGE,READ_MEDIA_AUDIO
